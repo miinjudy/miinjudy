@@ -38,7 +38,7 @@
 
 **프로젝트 링크 (Project Links)**
 
-[개인 기여·기술 상세 보기](projects/naranhi.md)
+[핵심 성과](projects/naranhi.md#technical-outcomes--주요-기술적-성과) · [상세 기술 문서·목차](projects/naranhi.md#contents--목차)
 
 공동 프로젝트 소스코드와 데모 링크는 외부 데이터 이용 조건 확인 후 추가할 예정입니다.
 

@@ -9,7 +9,34 @@
 - **기여자:** Minju Kang · GitHub [miinjudy](https://github.com/miinjudy)
 - **주요 실행 기술:** Python, FastAPI, Pydantic v2, NetworkX, JavaScript, Leaflet · Render 배포
 - **작성·정리:** Minju Kang이 제공·확인한 개발 경험을 바탕으로 Codex(AI)가 코드·Git 기록·보존 검증자료를 분석해 보조 작성
-- **문서 정리일:** 2026.11.25
+- **문서 정리일:** 2026.11.30
+
+## Technical Outcomes | 주요 기술적 성과
+
+- **API 및 데이터 계약:** FastAPI·Pydantic 기반 API 계층과 규칙 기반 이동 상태 분석을 개발하고, 사용자 확인을 거쳐 추천 조건을 적용하는 흐름을 구현했습니다.
+- **서비스 통합:** 팀의 경로 탐색 엔진과 초기 프론트엔드를 API로 연결하고, Leaflet 경로선·쉼터 후보·GPS 현재 위치 표시·경사 비교 시각화를 하나의 웹 서비스에 통합했습니다.
+- **검증 가능한 동작:** 계단 허용·차단 조건에 따라 API 경로가 71.6m·계단 1구간에서 109.8m·계단 0구간으로 바뀌는 사례를 확인했습니다. 정규 테스트와 별도 요청 검사를 구분해 실행 결과를 정리했습니다.
+- **완성 및 전달:** 해커톤 발표 전 최종 서비스 통합을 완료한 팀 프로젝트에서 Render 배포, 기술 발표·시연·질의응답을 담당했으며 팀은 대상을 수상했습니다.
+
+위 성과는 공동 프로젝트에서 담당한 역할을 설명하는 표현입니다. 성능 향상률·추천 정확도·사용자 수와 같이 측정하지 않은 지표는 제시하지 않습니다.
+
+## Contents | 목차
+
+- [주요 기술적 성과](#technical-outcomes--주요-기술적-성과)
+- [문제와 서비스 설계](#problem--service-design--문제와-서비스-설계)
+- [공동 구현과 개인 담당 범위](#project--scope--공동-구현과-개인-담당-범위)
+- [개인 기여](#my-contributions--개인-기여)
+- [전체 서비스 구성](#system-architecture--전체-서비스-구성)
+- [API 데이터 흐름](#api-data-flow--api-데이터-흐름)
+- [API 계약과 상태 분석](#backend-engineering--api-계약과-상태-분석)
+- [웹·지도·상태 통합](#service-integration--웹지도상태-통합)
+- [문제 해결과 판단 근거](#troubleshooting--engineering-decisions--문제-해결과-판단-근거)
+- [대표 구현 근거](#git-evidence--대표-구현-근거)
+- [자동화 및 현장 검증](#testing--validation--자동화-및-현장-검증)
+- [배포와 전달](#deployment--results--배포와-전달)
+- [데이터와 한계](#data--limitations--데이터와-한계)
+- [향후 개선안](#future-improvements--향후-개선안)
+- [공동 프로젝트 자료](#shared-resources--공동-프로젝트-자료)
 
 구현 설명은 소스와 Git 기록에 근거합니다. 서비스 설계 주도, 공동 수정, 배포·발표·현장 보행은 Minju Kang이 확인한 경험이며, 당시 의도가 기록으로 남지 않은 설명은 **현재 코드의 기술적 해석**, 미구현 항목은 **향후 개선안**으로 구분합니다.
 
@@ -48,54 +75,64 @@
 - **경사 비교와 최종 UI:** 보행자 그림과 삼각형을 활용한 경사 비교 시각화, 경로 비교 설명, 최종 UI를 통합하고 시연 장소 좌표를 조정했습니다.
 - **배포 및 발표:** Render 배포를 담당하고 기술 발표, 서비스 시연, 심사위원의 기술 질의응답을 진행했습니다.
 
-## System Architecture | 시스템 구조와 데이터 흐름
+## System Architecture | 전체 서비스 구성
+
+구성 요소와 담당 영역을 중심으로 정리했습니다. 요청 처리 순서는 다음 API 데이터 흐름에서 설명합니다.
 
 ```mermaid
 flowchart TD
-  subgraph Browser["브라우저 · 팀 초기 화면에 개인 API·상태·지도 통합"]
-    UI["HTML / script.js"]
-    CONFIRM["분석 항목 확인·수정"]
-    LOCAL["localStorage · 평소 이동 선호"]
-    SESSION["sessionStorage · 승인 조건 / API 응답 / 선택 경로"]
-    VIEW["Leaflet / SVG / 경로·경사 비교"]
-    GPS["Geolocation API · 현재 위치 표시"]
+  subgraph Integration["개인 수정·통합 · 팀 화면·지도 기반"]
+    BROWSER["Browser · HTML / JavaScript<br/>Leaflet · SVG · GPS"]
+    STORAGE["localStorage: 평소 프로필<br/>sessionStorage: 승인 조건·경로"]
+    BROWSER --- STORAGE
   end
-  subgraph Backend["개인 구현 · FastAPI API·웹 계층"]
-    WEB["web.py · HTML / static 제공"]
-    REQUEST["Pydantic · RouteRequest 검증"]
-    API["main.py · 경로 API 연결"]
-    RESPONSE["Pydantic · RouteResponse 검증"]
-    PARSE["conditions_api.py · 분석 API·계약"]
-    RULES["today_parser.py · 규칙 기반 파서"]
-    REST["rest_spots_api.py · 후보 검증·응답"]
+  subgraph Direct["개인 직접 개발"]
+    API["FastAPI · Pydantic<br/>경로·휴식 API / HTML·static"]
+    PARSER["규칙 기반 상태 분석기"]
+    API --- PARSER
   end
-  ENGINE["팀 경로 엔진 · NetworkX / route_service_v02.py"]
-  GRAPH["팀 JSON · nodes.json / edges.json"]
-  SPOTS["팀 후보 JSON · manual_rest_spots.json"]
-  SLOPE["화면용 JSON · known-slope-segments.json"]
-  WEB -->|HTML·정적 리소스| UI
-  UI <-->|profile| LOCAL
-  UI <-->|trip| SESSION
-  UI -->|POST /api/conditions/parse| PARSE
-  PARSE --> RULES
-  RULES --> PARSE
-  PARSE -->|조건·인식어·경고| CONFIRM
-  CONFIRM -->|승인한 today| UI
-  UI -->|POST /api/routes| REQUEST
-  REQUEST -->|model_dump| API
-  API --> ENGINE
-  GRAPH --> ENGINE
-  ENGINE --> RESPONSE
-  RESPONSE -->|JSON 경로·지표·경고| UI
-  UI -->|GET /api/rest-spots| REST
-  SPOTS --> REST
-  REST -->|후보·미검증 안내| UI
-  UI --> VIEW
-  SLOPE --> VIEW
-  GPS -->|사용자가 시작한 위치 추적| VIEW
+  subgraph Team["팀 개발 · 엔진·그래프·전처리"]
+    ENGINE["NetworkX 경로 탐색 엔진"]
+    GRAPH["JSON 보행 그래프<br/>nodes.json / edges.json"]
+    ENGINE --- GRAPH
+  end
+  Integration <-->|동일 출처 HTTP| Direct
+  Direct -->|경로 계산 연동| Team
 ```
 
 요청·응답 검증은 FastAPI의 모델 처리 단계이며, 별도 서버를 뜻하지 않습니다. API 계층·파서·휴식 후보 API·동일 출처 웹 제공은 제 직접 개발 영역입니다. 브라우저 코드는 팀 초기 화면·지도 코드를 수정·통합한 영역이고, NetworkX 경로 계산·그래프 구축·전처리는 팀 작업입니다. 엔진의 동작을 설명하는 것은 API 통합 범위를 설명하기 위한 것으로, 알고리즘 전체의 개인 단독 구현을 뜻하지 않습니다.
+
+보행 그래프 JSON은 NetworkX 엔진이, 팀이 제공한 휴식 후보 JSON은 휴식 API가 읽습니다. 화면용 경사 인덱스 JSON은 브라우저의 비교 시각화에 사용합니다. GPS는 Geolocation API 기반 브라우저 표시 기능이며 경로 계산 입력이나 저장 항목이 아닙니다.
+
+## API Data Flow | API 데이터 흐름
+
+자연어 분석은 선택 단계입니다. 아래는 정상 요청의 흐름이며, 오류 응답과 검증 범위는 이어지는 기술 설명에 정리했습니다.
+
+```mermaid
+flowchart TD
+  INPUT["이동 조건 입력<br/>평소 프로필·출발·도착"]
+  TEXT{"자연어 상태 입력?"}
+  PARSE["POST /api/conditions/parse<br/>규칙 기반 파서"]
+  CONFIRM["사용자 확인·수정<br/>브라우저 UI"]
+  OMIT["today 생략"]
+  ROUTE["POST /api/routes"]
+  VALIDATE["Pydantic 요청 검증"]
+  ENGINE["NetworkX 경로 탐색"]
+  RESPONSE["Pydantic 응답 검증<br/>JSON 경로·지표·경고"]
+  VIEW["경로 비교·지도 시각화<br/>Leaflet / SVG"]
+  INPUT --> TEXT
+  TEXT -->|있음| PARSE
+  PARSE --> CONFIRM
+  TEXT -->|없음| OMIT
+  CONFIRM -->|확인한 today 포함| ROUTE
+  OMIT --> ROUTE
+  ROUTE --> VALIDATE
+  VALIDATE --> ENGINE
+  ENGINE --> RESPONSE
+  RESPONSE --> VIEW
+```
+
+오늘 상태 문장이 없으면 분석 API와 확인 단계를 건너뛰고 `today`를 생략해 경로를 요청합니다. 문장이 있으면 파서 결과를 사용자가 확인·수정한 후 조건에 반영합니다. **사용자 확인은 프론트엔드 흐름이며, 경로 API가 별도 승인 증명을 검증하거나 승인을 강제하지는 않습니다.**
 
 ## Backend Engineering | API 계약과 상태 분석
 
@@ -283,7 +320,7 @@ GPS는 제가 구현·통합한 현재 위치 표시 기능입니다. 사용자�
 | 검증 결과 | 보존된 초기 보고서는 실패, 최종 보고서는 18/18 통과. 서비스 동작을 바꿔 통과시킨 결과가 아님 |
 | 관련 근거 | `dfb174a`, tests/browser_p5.cjs 변경, runtime-verification·final-verification의 browser-report.json |
 
-모바일 쉼터 마커 클릭 차단과 모의 GPS 갱신 timeout은 사후 검증에서 확인한 **미해결 항목**입니다. 이를 해커톤 당시 해결한 문제나 이번 문서 보강에서 수정한 서비스 기능으로 포함하지 않습니다.
+모바일 쉼터 마커 클릭 차단과 모의 GPS 갱신 timeout은 사후 검증에서 확인한 **미해결 항목**입니다. 해커톤 당시 해결한 문제와 구분합니다.
 
 ## Git Evidence | 대표 구현 근거
 
@@ -302,7 +339,9 @@ Git 작성자명 `Kang Minju`의 변경과 사용자 확인 내용을 함께 기
 
 ## Testing & Validation | 자동화 및 현장 검증
 
-서비스 검증 기준은 **main `7d934a6`**입니다. Playwright는 최종 UI에 맞게 기존 테스트 기대값을 갱신한 뒤 재검증했습니다. 이 검증 과정에서 서비스 동작을 바꾸어 테스트를 통과시키지는 않았습니다. 아래 수치는 프로젝트 전체의 기존 검증 결과이며 개인이 단독 작성한 테스트 수를 뜻하지 않습니다. 이번 문서 보강에서는 서비스·테스트를 실행하지 않고 소스와 보존 결과를 대조했습니다.
+서비스 검증 기준 커밋은 `main` 브랜치의 `7d934a6`입니다.
+
+Playwright는 최종 UI에 맞게 기존 테스트 기대값을 갱신한 뒤 재검증했습니다. 이 검증 과정에서 서비스 동작을 바꾸어 테스트를 통과시키지는 않았습니다. 아래 수치는 프로젝트 전체의 기존 검증 결과이며 개인이 단독 작성한 테스트 수를 뜻하지 않습니다. 검증 수치는 소스와 보존된 실행 기록을 대조한 결과입니다.
 
 | 검증 | 실제 결과 |
 |---|---|
@@ -340,15 +379,6 @@ API 검증에서는 동일한 계단 테스트 구간에서 **계단 허용 시 
 Minju Kang이 확인한 경험으로, Render 배포를 담당하고 기술 발표·서비스 시연·심사위원 기술 질의응답을 진행했습니다. 팀은 2026.11.07 덕성여자대학교 디지털소프트웨어공학부 해커톤(DEV:ON) 대상을 수상했습니다. 이는 5인 팀의 공동 성과입니다.
 
 현재 참조 범위에서는 실제 Render 설정 파일과 배포 로그를 확인하지 못했습니다. 따라서 build/start 명령, 인스턴스 사양, 환경변수 구성, 자동 배포 방식이나 배포 장애 해결을 추정해 기재하지 않습니다. 실행 의존성과 동일 출처 제공 구조가 코드에 있다는 사실을 실제 호스팅 설정의 증거로 대신하지 않습니다.
-
-## Technical Outcomes | 이력서에 활용할 기술적 성과
-
-- **API 및 데이터 계약:** FastAPI·Pydantic 기반 API 계층과 규칙 기반 이동 상태 분석을 개발하고, 사용자 확인을 거쳐 추천 조건을 적용하는 흐름을 구현했습니다.
-- **서비스 통합:** 팀의 경로 탐색 엔진과 초기 프론트엔드를 API로 연결하고, Leaflet 경로선·쉼터 후보·GPS 현재 위치 표시·경사 비교 시각화를 하나의 웹 서비스에 통합했습니다.
-- **검증 가능한 동작:** 계단 허용·차단 조건에 따라 API 경로가 71.6m·계단 1구간에서 109.8m·계단 0구간으로 바뀌는 사례를 확인했습니다. 정규 테스트와 별도 요청 검사를 구분해 실행 결과를 정리했습니다.
-- **완성 및 전달:** 해커톤 발표 전 최종 서비스 통합을 완료한 팀 프로젝트에서 Render 배포, 기술 발표·시연·질의응답을 담당했으며 팀은 대상을 수상했습니다.
-
-위 성과는 공동 프로젝트에서 담당한 역할을 설명하는 표현입니다. 성능 향상률·추천 정확도·사용자 수와 같이 측정하지 않은 지표는 제시하지 않습니다.
 
 ## Data & Limitations | 데이터와 한계
 
