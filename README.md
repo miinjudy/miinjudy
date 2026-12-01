@@ -27,6 +27,43 @@
 - **개인 역할:** Service Design, Backend Development & Integration
 - **주요 기술:** Python, FastAPI, Pydantic v2, JavaScript, Leaflet · NetworkX(팀 경로 엔진), Render
 
+**핵심 성과 (Key Outcomes)**
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <h3>🏆 대상</h3>
+      <p><strong>프로젝트 수상</strong></p>
+      <p>2026 DEV:ON 해커톤<br>5인 팀 공동 수상</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <h3>3개</h3>
+      <p><strong>주요 담당 API</strong></p>
+      <p>경로 추천 · 상태 분석 · 휴식 후보</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <h3>8개</h3>
+      <p><strong>대표 개발 근거</strong></p>
+      <p>개인 기여 관련 <a href="projects/naranhi.md#git-evidence--대표-구현-근거">대표 Git 커밋</a><br>상세 기술서에서 선별<br>전체 개인 커밋 수 아님</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <h3>65 / 59 / 18</h3>
+      <p><strong>팀 자동화 테스트 통과 기록</strong></p>
+      <p>Python · JavaScript · Playwright<br>팀 전체의 검증 기록</p>
+    </td>
+  </tr>
+</table>
+
+**프로젝트 링크 (Project Links)**
+
+[상세 기술서·목차](projects/naranhi.md#contents--목차) · [핵심 성과](projects/naranhi.md#technical-outcomes--주요-기술적-성과) · [공동 프로젝트 소스코드](https://github.com/miinjudy/Hackathon-team8) · [Live Demo](https://naranhi.onrender.com/profile.html)
+
+Playwright 18건은 최종 UI 기대값 갱신 후 기존 검사 통과 기록입니다. 팀 검증 수치는 개인 단독 테스트 작성 수나 모든 기능의 검증 완료를 뜻하지 않습니다. [세부 검증 범위와 한계](projects/naranhi.md#testing--validation--자동화-및-현장-검증)를 참고하세요.
+
+데모 접속 확인 범위는 [상세 기술서의 서비스 데모 안내](projects/naranhi.md#shared-resources--공동-프로젝트-자료)에서 확인할 수 있습니다.
+
 **개인 기여 (My Contributions)**
 
 - 평소 선호와 당일 상태를 분리하고, 규칙 기반 자연어 분석과 사용자 확인 흐름을 설계·개발했습니다.
@@ -45,12 +82,6 @@
 </table>
 
 화면은 **5인 팀 공동 서비스의 결과물**이며 클릭하면 원본을 볼 수 있습니다. 지도·경로 데이터: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [데이터 출처·이용 조건 및 전체 JSON 안내](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/DATA_NOTICE.md).
-
-**프로젝트 링크 (Project Links)**
-
-[핵심 성과](projects/naranhi.md#technical-outcomes--주요-기술적-성과) · [상세 기술 문서·목차](projects/naranhi.md#contents--목차) · [공동 프로젝트 소스코드](https://github.com/miinjudy/Hackathon-team8) · [Live Demo](https://naranhi.onrender.com/profile.html)
-
-데모 접속 확인 범위는 [상세 기술서의 서비스 데모 안내](projects/naranhi.md#shared-resources--공동-프로젝트-자료)에서 확인할 수 있습니다.
 
 ## Awards | 수상
 
