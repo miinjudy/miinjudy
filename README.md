@@ -8,7 +8,7 @@
 
 ## Technical Skills | 기술 경험
 
-나란히 프로젝트에서의 구현·통합 경험을 기준으로 정리했습니다.
+나란히에서 다음 기술을 사용해 API를 개발하고 팀의 서비스 코드를 통합했습니다.
 
 | 분야 | 기술 | 사용 경험 |
 |---|---|---|
@@ -34,13 +34,13 @@
 - 프론트엔드·백엔드와 팀 지도 코드를 수정·통합해 경로선·쉼터 후보·GPS 현재 위치 표시를 연결했습니다.
 - Render 배포, 기술 발표·시연·질의응답을 담당했습니다.
 
-경로 엔진·그래프·전처리와 초기 프론트엔드는 팀 작업입니다. 제한된 시연 지역과 미확인 데이터·GPS 검증 한계는 상세 문서에 정리했습니다.
+경로 엔진·그래프·전처리와 초기 프론트엔드는 팀 작업입니다. 담당 범위와 검증 결과는 상세 기술서에 정리했습니다.
 
 <table>
   <tr>
-    <td align="center"><strong>프로필 설정</strong><br><a href="assets/naranhi/screenshots/gate-dorm-profile.png"><img src="assets/naranhi/screenshots/gate-dorm-profile.png" alt="평소 이동 선호를 선택하는 나란히 프로필 설정 화면" width="120"></a></td>
-    <td align="center"><strong>경로 비교</strong><br><a href="assets/naranhi/screenshots/gate-dorm-results.png"><img src="assets/naranhi/screenshots/gate-dorm-results.png" alt="정문에서 기숙사까지의 추천 경로와 거리·계단 정보를 비교하는 화면" width="120"></a></td>
-    <td align="center"><strong>상세 지도</strong><br><a href="assets/naranhi/screenshots/gate-dorm-map-route-2.png"><img src="assets/naranhi/screenshots/gate-dorm-map-route-2.png" alt="OSM 지도에 선택 경로와 휴식 공간 후보를 표시한 화면" width="120"></a></td>
+    <td align="center" valign="top"><strong>프로필 설정</strong><br><a href="assets/naranhi/screenshots/gate-dorm-profile.png"><img src="assets/naranhi/screenshots/gate-dorm-profile.png" alt="평소 이동 선호를 선택하는 나란히 프로필 설정 화면" width="120"></a></td>
+    <td align="center" valign="top"><strong>경로 비교</strong><br><a href="assets/naranhi/screenshots/gate-dorm-results.png"><img src="assets/naranhi/screenshots/gate-dorm-results.png" alt="정문에서 기숙사까지의 추천 경로와 거리·계단 정보를 비교하는 화면" width="120"></a></td>
+    <td align="center" valign="top"><strong>상세 지도</strong><br><a href="assets/naranhi/screenshots/gate-dorm-map-route-2.png"><img src="assets/naranhi/screenshots/gate-dorm-map-route-2.png" alt="OSM 지도에 선택 경로와 휴식 공간 후보를 표시한 화면" width="120"></a></td>
   </tr>
 </table>
 
@@ -50,7 +50,7 @@
 
 [핵심 성과](projects/naranhi.md#technical-outcomes--주요-기술적-성과) · [상세 기술 문서·목차](projects/naranhi.md#contents--목차) · [공동 프로젝트 소스코드](https://github.com/miinjudy/Hackathon-team8) · [Live Demo](https://naranhi.onrender.com/profile.html)
 
-데모의 접속 확인 범위와 기능 검증 한계는 [상세 기술서의 서비스 데모 안내](projects/naranhi.md#shared-resources--공동-프로젝트-자료)에 구분했습니다.
+데모 접속 확인 범위는 [상세 기술서의 서비스 데모 안내](projects/naranhi.md#shared-resources--공동-프로젝트-자료)에서 확인할 수 있습니다.
 
 ## Awards | 수상
 

@@ -1,6 +1,6 @@
 # 나란히 (NARANHI) | Minju Kang 개인 기술 포트폴리오
 
-사용자의 이동 선호와 당일 상태를 반영하는 **개인 맞춤형 보행 경로 추천 웹 서비스**를 5명이 함께 개발했습니다. 이 문서는 공동 프로젝트 안에서 Minju Kang이 담당한 서비스 설계, API 개발과 서비스 통합을 설명합니다.
+사용자의 이동 선호와 당일 상태를 반영하는 **개인 맞춤형 보행 경로 추천 웹 서비스**를 5명이 함께 개발했습니다. 저는 서비스 설계와 API 개발, 프론트엔드·백엔드 통합을 담당했습니다.
 
 - **팀:** 경로당 · 기획·디자인 1명, 프론트엔드 2명, 백엔드 2명
 - **기간:** 2026.10.28–2026.11.07 · 실제 서비스 개발 2026.11.02–2026.11.07
@@ -8,29 +8,10 @@
 - **개인 역할:** Service Design, Backend Development & Integration — 서비스 설계 주도·백엔드 개발·서비스 통합
 - **기여자:** Minju Kang · GitHub [miinjudy](https://github.com/miinjudy)
 - **주요 실행 기술:** Python, FastAPI, Pydantic v2, NetworkX, JavaScript, Leaflet · Render 배포
-- **작성·정리:** Minju Kang이 제공·확인한 개발 경험을 바탕으로 Codex(AI)가 코드·Git 기록·보존 검증자료를 분석해 보조 작성
+- **작성·정리:** Minju Kang · 코드·Git 기록 분석과 문장 정리에 Codex(AI)의 도움을 받았습니다.
 - **문서 정리일:** 2026.12.01
 
-## Service Screens | 서비스 실행 화면
-
-**아래 화면은 5인 팀 공동 서비스의 결과물**입니다. 개인 담당 범위는 이어지는 기여·통합 설명에서 구분합니다. 덕성여대 정문 → 기숙사 예시의 이용 흐름이며, 각 이미지를 클릭하면 원본 크기로 볼 수 있습니다.
-
-<table>
-  <tr>
-    <td align="center"><strong>1. 프로필 설정</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-profile.png"><img src="../assets/naranhi/screenshots/gate-dorm-profile.png" alt="평소 계단·경사 회피 등 이동 선호를 설정하는 화면" width="160"></a><br>평소 이동 선호 저장</td>
-    <td align="center"><strong>2. 이동 조건 입력</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-input.png"><img src="../assets/naranhi/screenshots/gate-dorm-input.png" alt="정문에서 기숙사까지 출발·도착과 오늘의 상태를 입력하는 화면" width="160"></a><br>출발·도착과 오늘 상태 입력</td>
-    <td align="center"><strong>3. 분석 결과 확인</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-confirmation.png"><img src="../assets/naranhi/screenshots/gate-dorm-confirmation.png" alt="규칙 기반 상태 분석 결과를 사용자가 확인하고 수정하는 화면" width="160"></a><br>인식한 조건 확인·수정</td>
-  </tr>
-  <tr>
-    <td align="center"><strong>4. 경로 비교</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-results.png"><img src="../assets/naranhi/screenshots/gate-dorm-results.png" alt="API가 반환한 경로의 거리·계단과 데이터 확인 범위를 비교하는 화면" width="160"></a><br>경로별 지표와 미확인 정보 비교</td>
-    <td align="center"><strong>5. 상세 지도</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-map-route-2.png"><img src="../assets/naranhi/screenshots/gate-dorm-map-route-2.png" alt="OSM 지도 위 선택 경로와 휴식 공간 후보 마커를 보여주는 화면" width="160"></a><br>선택 경로와 휴식 후보 표시</td>
-    <td align="center"><strong>6. 경사 비교</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-slope-comparison.png"><img src="../assets/naranhi/screenshots/gate-dorm-slope-comparison.png" alt="확인된 구간의 최대 경사 추정값 2%와 1.8%를 비교하는 그림" width="160"></a><br>확인된 구간의 최대 경사 추정값 비교</td>
-  </tr>
-</table>
-
-자연어 상태 입력은 선택 사항입니다. 입력했을 때 분석 결과를 확인·수정하는 **프론트엔드 흐름**으로 이어지며, 서버가 별도 승인 증명을 강제하지는 않습니다. 지도 화면은 현재 위치 추적을 시작하기 전의 예시이며, GPS 검증 완료를 뜻하지 않습니다.
-
-지도·경로·경사 데이터: **© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)**, OSM 기반 데이터베이스는 **[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**에 따라 제공됩니다. 경사 그림은 국토지리정보원 DEM의 파생 추정값이며, 정밀 실측이나 전체 경로의 종단면도가 아닙니다. 지도 이미지의 출처 표시는 원본 그대로 유지했습니다. [상세 출처·이용 조건](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/docs/DATA_SOURCES.md)과 [데이터 고지·전체 JSON 다운로드 안내](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/DATA_NOTICE.md)를 함께 참고하세요. 시설 관찰값의 명시적 재이용 허락이 미확인인 범위는 아래 데이터와 한계에 구분합니다.
+[공동 프로젝트 소스코드](https://github.com/miinjudy/Hackathon-team8) · [Live Demo](https://naranhi.onrender.com/profile.html) · [데모 접속 확인 범위](#shared-resources--공동-프로젝트-자료)
 
 ## Technical Outcomes | 주요 기술적 성과
 
@@ -39,12 +20,12 @@
 - **검증 가능한 동작:** 계단 허용·차단 조건에 따라 API 경로가 71.6m·계단 1구간에서 109.8m·계단 0구간으로 바뀌는 사례를 확인했습니다. 정규 테스트와 별도 요청 검사를 구분해 실행 결과를 정리했습니다.
 - **완성 및 전달:** 해커톤 발표 전 최종 서비스 통합을 완료한 팀 프로젝트에서 Render 배포, 기술 발표·시연·질의응답을 담당했으며 팀은 대상을 수상했습니다.
 
-위 성과는 공동 프로젝트에서 담당한 역할을 설명하는 표현입니다. 성능 향상률·추천 정확도·사용자 수와 같이 측정하지 않은 지표는 제시하지 않습니다.
+API 개발과 서비스 통합은 제 담당 영역이며, 경로 엔진·그래프·전처리와 초기 화면은 팀 작업입니다.
 
 ## Contents | 목차
 
-- [서비스 실행 화면](#service-screens--서비스-실행-화면)
 - [주요 기술적 성과](#technical-outcomes--주요-기술적-성과)
+- [서비스 실행 화면](#service-screens--서비스-실행-화면)
 - [문제와 서비스 설계](#problem--service-design--문제와-서비스-설계)
 - [공동 구현과 개인 담당 범위](#project--scope--공동-구현과-개인-담당-범위)
 - [개인 기여](#my-contributions--개인-기여)
@@ -60,7 +41,48 @@
 - [향후 개선안](#future-improvements--향후-개선안)
 - [공동 프로젝트 자료](#shared-resources--공동-프로젝트-자료)
 
-구현 설명은 소스와 Git 기록에 근거합니다. 서비스 설계 주도, 공동 수정, 배포·발표·현장 보행은 Minju Kang이 확인한 경험이며, 당시 의도가 기록으로 남지 않은 설명은 **현재 코드의 기술적 해석**, 미구현 항목은 **향후 개선안**으로 구분합니다.
+제가 수행한 설계·개발·통합·배포·발표·현장 보행 경험을 코드·Git 기록과 함께 정리했습니다. 당시 의도가 기록되지 않은 설명은 **현재 코드의 기술적 해석**, 미구현 항목은 **향후 개선안**으로 구분합니다.
+
+## Service Screens | 서비스 실행 화면
+
+**5인 팀이 함께 개발한 서비스의 실행 화면**입니다. 덕성여대 정문 → 기숙사 예시의 이용 흐름이며, 각 이미지를 클릭하면 원본 크기로 볼 수 있습니다.
+
+<table>
+  <tr>
+    <th align="center" valign="top" scope="col">1. 프로필 설정</th>
+    <th align="center" valign="top" scope="col">2. 이동 조건 입력</th>
+    <th align="center" valign="top" scope="col">3. 분석 결과 확인</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="../assets/naranhi/screenshots/gate-dorm-profile.png"><img src="../assets/naranhi/screenshots/gate-dorm-profile.png" alt="평소 계단·경사 회피 등 이동 선호를 설정하는 화면" width="160"></a></td>
+    <td align="center" valign="top"><a href="../assets/naranhi/screenshots/gate-dorm-input.png"><img src="../assets/naranhi/screenshots/gate-dorm-input.png" alt="정문에서 기숙사까지 출발·도착과 오늘의 상태를 입력하는 화면" width="160"></a></td>
+    <td align="center" valign="top"><a href="../assets/naranhi/screenshots/gate-dorm-confirmation.png"><img src="../assets/naranhi/screenshots/gate-dorm-confirmation.png" alt="규칙 기반 상태 분석 결과를 사용자가 확인하고 수정하는 화면" width="160"></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">평소 이동 선호 저장</td>
+    <td align="center" valign="top">출발·도착과 오늘 상태 입력</td>
+    <td align="center" valign="top">인식한 조건 확인·수정</td>
+  </tr>
+  <tr>
+    <th align="center" valign="top" scope="col">4. 경로 비교</th>
+    <th align="center" valign="top" scope="col">5. 상세 지도</th>
+    <th align="center" valign="top" scope="col">6. 경사 비교</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="../assets/naranhi/screenshots/gate-dorm-results.png"><img src="../assets/naranhi/screenshots/gate-dorm-results.png" alt="API가 반환한 경로의 거리·계단과 데이터 확인 범위를 비교하는 화면" width="160"></a></td>
+    <td align="center" valign="top"><a href="../assets/naranhi/screenshots/gate-dorm-map-route-2.png"><img src="../assets/naranhi/screenshots/gate-dorm-map-route-2.png" alt="OSM 지도 위 선택 경로와 휴식 공간 후보 마커를 보여주는 화면" width="160"></a></td>
+    <td align="center" valign="top"><a href="../assets/naranhi/screenshots/gate-dorm-slope-comparison.png"><img src="../assets/naranhi/screenshots/gate-dorm-slope-comparison.png" alt="확인된 구간의 최대 경사 추정값 2%와 1.8%를 비교하는 그림" width="160"></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">경로별 지표와 미확인 정보 비교</td>
+    <td align="center" valign="top">선택 경로와 휴식 후보 표시</td>
+    <td align="center" valign="top">확인된 구간의 최대 경사 추정값 비교</td>
+  </tr>
+</table>
+
+자연어 상태 입력은 선택 사항이며, 입력한 경우에만 분석 결과를 확인·수정합니다. 상세 지도는 현재 위치 추적을 시작하기 전 화면입니다.
+
+지도·경로·경사 데이터: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), OSM 기반 데이터베이스: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). 경사 그림은 국토지리정보원 DEM의 파생 추정값입니다. 원본 지도 출처 표시는 유지했습니다. [상세 출처·이용 조건](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/docs/DATA_SOURCES.md) · [데이터 고지·전체 JSON 다운로드 안내](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/DATA_NOTICE.md). 시설 관찰값의 권리 확인 상태는 [데이터와 한계](#data--limitations--데이터와-한계)에 정리했습니다.
 
 ## Problem & Service Design | 문제와 서비스 설계
 
@@ -103,18 +125,18 @@
 
 ```mermaid
 flowchart TD
-  subgraph Integration["개인 수정·통합 · 팀 화면·지도 기반"]
-    BROWSER["Browser · HTML / JavaScript<br/>Leaflet · SVG · GPS"]
-    STORAGE["localStorage: 평소 프로필<br/>sessionStorage: 승인 조건·경로"]
+  subgraph Integration["개인 수정·통합<br/>팀 화면·지도 기반"]
+    BROWSER["Browser<br/>HTML / JavaScript<br/>Leaflet · SVG · GPS"]
+    STORAGE["localStorage: 평소 프로필<br/>sessionStorage:<br/>승인 조건·경로"]
     BROWSER --- STORAGE
   end
   subgraph Direct["개인 직접 개발"]
-    API["FastAPI · Pydantic<br/>경로·휴식 API / HTML·static"]
-    PARSER["규칙 기반 상태 분석기"]
+    API["FastAPI · Pydantic<br/>경로·휴식 API<br/>HTML·static"]
+    PARSER["규칙 기반<br/>상태 분석기"]
     API --- PARSER
   end
-  subgraph Team["팀 개발 · 엔진·그래프·전처리"]
-    ENGINE["NetworkX 경로 탐색 엔진"]
+  subgraph Team["팀 개발<br/>엔진·그래프·전처리"]
+    ENGINE["NetworkX<br/>경로 탐색 엔진"]
     GRAPH["JSON 보행 그래프<br/>nodes.json / edges.json"]
     ENGINE --- GRAPH
   end
@@ -133,15 +155,15 @@ flowchart TD
 ```mermaid
 flowchart TD
   INPUT["이동 조건 입력<br/>평소 프로필·출발·도착"]
-  TEXT{"자연어 상태 입력?"}
-  PARSE["POST /api/conditions/parse<br/>규칙 기반 파서"]
+  TEXT{"자연어 상태<br/>입력?"}
+  PARSE["POST<br/>/api/conditions/parse<br/>규칙 기반 파서"]
   CONFIRM["사용자 확인·수정<br/>브라우저 UI"]
   OMIT["today 생략"]
   ROUTE["POST /api/routes"]
-  VALIDATE["Pydantic 요청 검증"]
-  ENGINE["NetworkX 경로 탐색"]
-  RESPONSE["Pydantic 응답 검증<br/>JSON 경로·지표·경고"]
-  VIEW["경로 비교·지도 시각화<br/>Leaflet / SVG"]
+  VALIDATE["Pydantic<br/>요청 검증"]
+  ENGINE["NetworkX<br/>경로 탐색"]
+  RESPONSE["Pydantic<br/>응답 검증<br/>JSON 경로·지표·경고"]
+  VIEW["경로 비교·지도<br/>시각화 · Leaflet / SVG"]
   INPUT --> TEXT
   TEXT -->|있음| PARSE
   PARSE --> CONFIRM
@@ -346,7 +368,7 @@ GPS는 제가 구현·통합한 현재 위치 표시 기능입니다. 사용자�
 
 ## Git Evidence | 대표 구현 근거
 
-Git 작성자명 `Kang Minju`의 변경과 사용자 확인 내용을 함께 기준으로 작성했습니다. 공동 수정·배포·발표 경험 전체를 커밋만으로 입증할 수 있는 것은 아닙니다. 특히 최초 백엔드 반입 커밋에는 팀의 경로 엔진과 자료도 함께 포함되어 있으므로, 커밋에 추가된 모든 파일을 개인 단독 구현으로 해석하지 않습니다.
+제 구현 커밋은 Git 작성자명 `Kang Minju`로 남아 있습니다. 최초 백엔드 반입 커밋에는 팀의 경로 엔진과 자료도 함께 포함되어 있으므로, 포함된 파일 전체가 제 단독 구현은 아닙니다. 공동 수정·배포·발표는 커밋으로 확인하기 어려운 범위도 있어 제가 담당한 경험을 함께 설명했습니다.
 
 | 구분 | 확인할 변경 | 대표 커밋 |
 |---|---|---|
@@ -363,7 +385,7 @@ Git 작성자명 `Kang Minju`의 변경과 사용자 확인 내용을 함께 기
 
 서비스 검증 기준 커밋은 `main` 브랜치의 `7d934a6`입니다.
 
-Playwright는 최종 UI에 맞게 기존 테스트 기대값을 갱신한 뒤 재검증했습니다. 이 검증 과정에서 서비스 동작을 바꾸어 테스트를 통과시키지는 않았습니다. 아래 수치는 프로젝트 전체의 기존 검증 결과이며 개인이 단독 작성한 테스트 수를 뜻하지 않습니다. 검증 수치는 소스와 보존된 실행 기록을 대조한 결과입니다.
+아래는 팀 프로젝트 전체의 기존 검증 결과입니다. Playwright는 최종 UI에 맞게 기대값을 갱신한 뒤 재검증했으며, 서비스 동작은 바꾸지 않았습니다. 소스·보존 기록과 대조한 결과로, 제가 단독 작성한 테스트 수를 뜻하지는 않습니다.
 
 | 검증 | 실제 결과 |
 |---|---|
@@ -372,7 +394,7 @@ Playwright는 최종 UI에 맞게 기존 테스트 기대값을 갱신한 뒤 �
 | Playwright 기존 검사 | 최종 UI 기대값 갱신 후 18/18 통과 |
 | 별도 API·HTML·정적 리소스 검사 | 이전 단계 42/42 통과 · 정규 테스트 수와 합산하지 않음 |
 
-Python 결과는 공동 저장소의 `.p5-artifacts/final-verification/python/summary.json`, 최종 브라우저 결과는 `final-verification/browser/browser-report.json`, 별도 42개는 `runtime-verification/api/api-report.json`에 보존되어 있습니다. JavaScript 59/59는 기존 백엔드 문서의 실행 기록이며, 현재 코드의 54+5개 구성도 확인했습니다. 지정 검증 폴더에는 별도 Node 실행 로그가 없습니다. JSON 보고서에는 실행일 필드가 없어 정확한 검사 날짜를 단정하지 않습니다.
+Python·브라우저·별도 API 검사의 보존 기록은 공동 저장소의 `.p5-artifacts` 아래에 있습니다. Python은 `final-verification/python/summary.json`, Playwright는 `final-verification/browser/browser-report.json`, 별도 42개 검사는 `runtime-verification/api/api-report.json`을 참고했습니다. JavaScript 59/59는 기존 백엔드 문서의 실행 기록이며 코드에서도 54+5개 구성을 확인했습니다. 지정 검증 폴더에는 별도 Node 실행 로그가 없고 JSON 보고서에도 실행일이 없어, 정확한 검사 날짜는 기재하지 않았습니다.
 
 | 검증 대상 | 실제로 검사한 동작 |
 |---|---|
@@ -384,7 +406,7 @@ Python 결과는 공동 저장소의 `.p5-artifacts/final-verification/python/su
 | 사용자 흐름 | 승인 전 경로 미호출, 수정한 부분 조건 전송, 실제 응답의 저장·표시 일치, 선택 ID 유지, 빈 상태·오류 화면 |
 | 지도·비교 | API 좌표와 SVG·Leaflet 경로 일치, 외부 자원 실패 주입, 비교 객체 불변성, null/0 구분, 293개 경사 좌표 구간 일치 |
 
-내부 반복·subTest·36개 장소/상태 조합을 별도 테스트 개수로 더하지 않습니다. 정상 흐름과 오류·실패 주입을 함께 검사한 범위를 설명하며, 통과 개수가 전체 서비스 정확도를 뜻하지는 않습니다.
+테스트 수에는 내부 반복·subTest·36개 장소/상태 조합을 별도로 합산하지 않았습니다. 정상 흐름·오류·실패 주입을 확인한 범위이며, 전체 서비스 정확도를 나타내지는 않습니다.
 
 API 검증에서는 동일한 계단 테스트 구간에서 **계단 허용 시 71.6m·확인된 계단 1구간**, **계단 차단 시 109.8m·확인된 계단 0구간**을 확인했습니다. 이는 그래프와 API의 계산 결과이며 실제 거리 실측값은 아닙니다.
 
@@ -392,13 +414,11 @@ API 검증에서는 동일한 계단 테스트 구간에서 **계단 허용 시 
 
 팀원들과 같은 출발지·목적지에서 이동 조건을 바꾸어 추천 경로를 비교하고, 추천된 길을 직접 걸으며 실제 지형과 경사 특성을 확인했습니다. 최종 발표에서는 **덕성여대 정문 → 기숙사** 경로와 보행자 그림을 활용한 경사 비교 시각화를 시연했습니다. 현장 확인 구간이 발표 시연 구간과 동일하다고 단정하지 않으며, 정밀 경사 실측이나 정량적 정확도 평가는 수행하지 않았습니다.
 
-추가 검증에서 모바일 쉼터 마커 중첩으로 일부 클릭이 차단되어 전체 팝업 확인을 완료하지 못했습니다. 모의 GPS는 최초 위치 표시를 확인했지만 갱신 검사에서 timeout이 발생해 원인을 확정하지 못했습니다. 위치 갱신·재중심·중지 등 동적 검증은 남아 있습니다. 따라서 기존 Playwright 18개 검사 통과를 모든 기능의 검증 완료로 해석하지 않습니다.
-
-사후 보존 보고서의 `final-verification/browser-extra/report.json`은 네 마커의 API 좌표 일치 이후 겹친 마커의 포인터 가로채기로 실패했습니다. `gps-only/report.json`은 자동 추적이 시작되지 않는 것과 시작 후 최초 모의 위치·정확도 표시를 확인했지만 두 번째 위치 갱신 대기에서 실패했습니다. 서비스 처리와 브라우저 모의 센서 전달 중 원인은 미확정이며, 이후 단계가 스크립트에 있다는 것만으로 통과 처리하지 않습니다.
+추가 검증에서는 **모바일 쉼터 마커 중첩과 모의 GPS 갱신 timeout**이 남았습니다. `final-verification/browser-extra/report.json`은 네 마커의 API 좌표 일치까지 확인했지만, 겹친 마커의 포인터 가로채기로 일부 클릭과 전체 팝업 확인이 막혔습니다. `gps-only/report.json`은 자동 추적이 시작되지 않고 시작 버튼을 누른 뒤 최초 모의 위치·정확도가 표시되는 것까지 확인했으나, 두 번째 위치 갱신 대기에서 실패했습니다. 서비스 처리와 브라우저 모의 센서 전달 중 원인은 미확정이며, 위치 갱신·재중심·중지 등 후속 동적 검증은 남아 있습니다. Playwright 18/18 통과는 이 추가 검사의 실패까지 해결됐다는 뜻은 아닙니다.
 
 ## Deployment & Results | 배포와 전달
 
-Minju Kang이 확인한 경험으로, Render 배포를 담당하고 기술 발표·서비스 시연·심사위원 기술 질의응답을 진행했습니다. 팀은 2026.11.07 덕성여자대학교 디지털소프트웨어공학부 해커톤(DEV:ON) 대상을 수상했습니다. 이는 5인 팀의 공동 성과입니다.
+저는 Render 배포와 기술 발표·서비스 시연·심사위원 기술 질의응답을 담당했습니다. 팀은 2026.11.07 덕성여자대학교 디지털소프트웨어공학부 해커톤(DEV:ON) 대상을 수상했습니다. 이는 5인 팀의 공동 성과입니다.
 
 ### Official Award Certificate | 공식 대상 상장
 
@@ -413,19 +433,19 @@ Minju Kang이 확인한 경험으로, Render 배포를 담당하고 기술 발�
 
 학번을 비식별 처리한 공개용 사본입니다. 상장 기재일과 실제 수상 행사일은 구분합니다.
 
-현재 참조 범위에서는 실제 Render 설정 파일과 배포 로그를 확인하지 못했습니다. 따라서 build/start 명령, 인스턴스 사양, 환경변수 구성, 자동 배포 방식이나 배포 장애 해결을 추정해 기재하지 않습니다. 실행 의존성과 동일 출처 제공 구조가 코드에 있다는 사실을 실제 호스팅 설정의 증거로 대신하지 않습니다.
+실제 Render 설정·배포 로그는 현재 참고 자료에서 확인하지 못했습니다. build/start 명령, 인스턴스 사양, 환경변수·자동 배포 구성과 배포 장애 대응은 추정하지 않고, 코드의 실행 의존성·동일 출처 제공 구조와 구분합니다.
 
 ## Data & Limitations | 데이터와 한계
 
 팀은 OSMnx 2.1.1로 2026.11.04 서울 도봉구 쌍문동 보행 그래프를 생성했습니다. 현재 그래프는 노드 1,030개와 방향별 간선 2,956개입니다. 국토지리정보원 `37705.img` DEM(HFA, EPSG:5179, 90m × 90m, 252 × 315픽셀)을 사용하고, 180m 이상 구간에서 약 90m 간격으로 고도를 샘플링했습니다. 경사 추정값이 있는 간선은 80개입니다. OSMnx·Rasterio·PyProj·Shapely·NumPy는 팀 데이터 전처리 기술이며 개인 단독 개발이나 현재 애플리케이션 실행 의존성으로 제시하지 않습니다.
 
-원본 DEM 규격과 처리 방식은 기존 데이터 출처 문서에 정리된 별도 보존 자료 확인 기록입니다. 현재 공동 저장소에는 원본 DEM과 전체 재생성 스크립트가 없어 소스만으로 전처리 전체를 재현할 수는 없습니다. 원본·중간 데이터나 개인 자료를 이 개인 저장소로 복사하지 않았습니다.
+DEM 규격과 처리 방식은 공동 데이터 출처 문서와 보존된 전처리 자료를 바탕으로 정리했습니다. 원본 DEM과 전체 재생성 스크립트는 공동 저장소에 포함되어 있지 않아, 저장소만으로 전처리 전체를 재현할 수는 없습니다.
 
 담당자는 [국토정보플랫폼](https://map.ngii.go.kr/ms/map/NlipMap.do)의 공개 DEM 중 **2025년 성동 37705** 항목에서 `37705.img`를 다운로드했다고 확인했습니다. 공동 출처 문서의 2026.12.01 확인에 따르면 공식 상품 [국토교통부 국토지리정보원_DEM](https://www.data.go.kr/data/15059920/fileData.do)은 IMG·무료·이용허락범위 제한 없음으로 안내합니다. 당시 선택 항목에 대한 담당자 확인과 공식 일반 이용 조건은 구분하며, 실제 취득일·당시 고지 기록은 보완 대상입니다.
 
 시연 지역과 장소가 제한되어 있으며 계단·경사·턱 등의 미확인 정보가 있습니다. 거친 DEM 추정값으로 무장애나 보행 안전을 보장할 수 없고, 휴식 공간은 이용 가능성·접근성이 미검증인 후보입니다. 모바일 마커 중첩과 모의 GPS 갱신 검증도 남아 있습니다.
 
-팀 코드 공개 동의와 팀 SVG·아이콘 자체 제작은 사용자 확인을 받았습니다. OSM 기반 보행 데이터베이스(`nodes.json`, `edges.json`)와 파생 경사 인덱스(`known-slope-segments.json`)는 **ODbL 1.0**에 따라 제공하며, 기준 버전의 기계 판독 가능한 전체 JSON 무료 다운로드는 [공동 데이터 고지](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/DATA_NOTICE.md)에 안내되어 있습니다. Leaflet 1.9.4는 BSD 2-Clause 조건을 따르며, 데이터베이스와 서비스 소스코드의 라이선스 적용 범위는 구분합니다.
+팀 코드 공개 동의와 SVG·아이콘 자체 제작을 확인했습니다. OSM 기반 보행 데이터베이스(`nodes.json`, `edges.json`)와 파생 경사 인덱스(`known-slope-segments.json`)는 **ODbL 1.0**에 따라 제공하며, 기준 버전의 기계 판독 가능한 전체 JSON 무료 다운로드는 [공동 데이터 고지](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/DATA_NOTICE.md)에 안내되어 있습니다. Leaflet 1.9.4는 BSD 2-Clause 조건을 따르며, 데이터베이스와 서비스 소스코드의 라이선스 적용 범위는 구분합니다.
 
 꽃동네어린이공원 대표 좌표는 담당자 확인에 따르면 OSM GeoJSON에서 Shapely `representative_point()`로 추출한 **놀이터 전체의 대표점**이며 개별 벤치 위치가 아닙니다. 벤치 2개·그네 2개는 **네이버지도 거리뷰를 육안 확인해 수동 기록한 시설물 정보**로, 거리뷰 원본 이미지의 서비스 삽입이나 자동·대량 수집과 구분합니다. 관찰값의 **명시적 재이용 허락은 확인하지 못했으며**, 별도 `streetview_lat/lng`의 취득 경위·실제 관찰일도 추가 기록 대상입니다. 대표 좌표의 출처와 시설 관찰 정보의 권리 범위를 구분하며, 모든 외부 자료의 공개·재배포 권한이 확보되었다고 판단하지 않습니다. 상세 확인 범위는 [공동 데이터 출처 문서](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/docs/DATA_SOURCES.md)에 정리되어 있습니다.
 
@@ -448,10 +468,10 @@ Minju Kang이 확인한 경험으로, Render 배포를 담당하고 기술 발�
 
 ## Shared Resources | 공동 프로젝트 자료
 
-- [공동 프로젝트 소스코드](https://github.com/miinjudy/Hackathon-team8) · [공동 README·실행 화면](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/README.md) · [백엔드 실행·API 문서](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/README.md)
+- [공동 프로젝트 소스코드](https://github.com/miinjudy/Hackathon-team8) · [공동 README·실행 화면](https://github.com/miinjudy/Hackathon-team8/blob/b88ae3c3c5390a59e2ec1c7f23c3463f0d412cf5/README.md) · [백엔드 실행·API 문서](https://github.com/miinjudy/Hackathon-team8/blob/b88ae3c3c5390a59e2ec1c7f23c3463f0d412cf5/backend/README.md)
 - [데이터 출처·이용 조건](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/docs/DATA_SOURCES.md) · [데이터 고지·전체 JSON 다운로드](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/DATA_NOTICE.md)
 - [Live Demo · Render](https://naranhi.onrender.com/profile.html) · [이 문서의 서비스 실행 화면](#service-screens--서비스-실행-화면)
 
-공동 문서 링크는 README·이미지가 반영된 `ea69c5f` 버전입니다. 대표 커밋은 위 구현 근거 표에서 직접 확인할 수 있습니다.
+공동 README·백엔드 README는 문구를 다듬은 `b88ae3c`, 데이터 문서·이미지는 `ea69c5f`를 참조합니다. 두 커밋 사이의 변경은 README 두 파일뿐이며 데이터·이미지·서비스·테스트 코드는 동일합니다. 해커톤 서비스 검증 기준은 `7d934a6`입니다.
 
-**데모 확인 범위 (2026.12.01):** 프로필 페이지의 HTTP 200·HTML 응답을 확인했습니다. 프로필 저장 → 상태 분석·확인 → 경로 비교 → 상세 지도의 브라우저 이용 흐름과 GPS는 이번 접속 확인에서 검증하지 못했습니다. 페이지 접속 성공과 전체 기능 검증 성공은 구분하며, 기존 자동화 검증 결과가 현재 배포 버전의 모든 기능을 보장하지는 않습니다.
+**데모 확인 범위 (2026.12.01):** 프로필 페이지의 HTTP 200·HTML 응답을 확인했습니다. 프로필 저장 → 상태 분석·확인 → 경로 비교 → 상세 지도의 브라우저 이용 흐름과 GPS는 검증하지 못했습니다. 기존 자동화 결과는 현재 배포 버전의 전체 기능 검증과 구분합니다.
