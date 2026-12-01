@@ -36,11 +36,21 @@
 
 경로 엔진·그래프·전처리와 초기 프론트엔드는 팀 작업입니다. 제한된 시연 지역과 미확인 데이터·GPS 검증 한계는 상세 문서에 정리했습니다.
 
+<table>
+  <tr>
+    <td align="center"><strong>프로필 설정</strong><br><a href="assets/naranhi/screenshots/gate-dorm-profile.png"><img src="assets/naranhi/screenshots/gate-dorm-profile.png" alt="평소 이동 선호를 선택하는 나란히 프로필 설정 화면" width="120"></a></td>
+    <td align="center"><strong>경로 비교</strong><br><a href="assets/naranhi/screenshots/gate-dorm-results.png"><img src="assets/naranhi/screenshots/gate-dorm-results.png" alt="정문에서 기숙사까지의 추천 경로와 거리·계단 정보를 비교하는 화면" width="120"></a></td>
+    <td align="center"><strong>상세 지도</strong><br><a href="assets/naranhi/screenshots/gate-dorm-map-route-2.png"><img src="assets/naranhi/screenshots/gate-dorm-map-route-2.png" alt="OSM 지도에 선택 경로와 휴식 공간 후보를 표시한 화면" width="120"></a></td>
+  </tr>
+</table>
+
+화면은 **5인 팀 공동 서비스의 결과물**이며 클릭하면 원본을 볼 수 있습니다. 지도·경로 데이터: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [데이터 출처·이용 조건 및 전체 JSON 안내](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/DATA_NOTICE.md).
+
 **프로젝트 링크 (Project Links)**
 
-[핵심 성과](projects/naranhi.md#technical-outcomes--주요-기술적-성과) · [상세 기술 문서·목차](projects/naranhi.md#contents--목차)
+[핵심 성과](projects/naranhi.md#technical-outcomes--주요-기술적-성과) · [상세 기술 문서·목차](projects/naranhi.md#contents--목차) · [공동 프로젝트 소스코드](https://github.com/miinjudy/Hackathon-team8) · [Live Demo](https://naranhi.onrender.com/profile.html)
 
-공동 프로젝트 소스코드와 데모 링크는 외부 데이터 이용 조건 확인 후 추가할 예정입니다.
+데모의 접속 확인 범위와 기능 검증 한계는 [상세 기술서의 서비스 데모 안내](projects/naranhi.md#shared-resources--공동-프로젝트-자료)에 구분했습니다.
 
 ## Awards | 수상
 

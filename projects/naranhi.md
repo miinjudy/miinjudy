@@ -9,7 +9,28 @@
 - **기여자:** Minju Kang · GitHub [miinjudy](https://github.com/miinjudy)
 - **주요 실행 기술:** Python, FastAPI, Pydantic v2, NetworkX, JavaScript, Leaflet · Render 배포
 - **작성·정리:** Minju Kang이 제공·확인한 개발 경험을 바탕으로 Codex(AI)가 코드·Git 기록·보존 검증자료를 분석해 보조 작성
-- **문서 정리일:** 2026.11.30
+- **문서 정리일:** 2026.12.01
+
+## Service Screens | 서비스 실행 화면
+
+**아래 화면은 5인 팀 공동 서비스의 결과물**입니다. 개인 담당 범위는 이어지는 기여·통합 설명에서 구분합니다. 덕성여대 정문 → 기숙사 예시의 이용 흐름이며, 각 이미지를 클릭하면 원본 크기로 볼 수 있습니다.
+
+<table>
+  <tr>
+    <td align="center"><strong>1. 프로필 설정</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-profile.png"><img src="../assets/naranhi/screenshots/gate-dorm-profile.png" alt="평소 계단·경사 회피 등 이동 선호를 설정하는 화면" width="160"></a><br>평소 이동 선호 저장</td>
+    <td align="center"><strong>2. 이동 조건 입력</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-input.png"><img src="../assets/naranhi/screenshots/gate-dorm-input.png" alt="정문에서 기숙사까지 출발·도착과 오늘의 상태를 입력하는 화면" width="160"></a><br>출발·도착과 오늘 상태 입력</td>
+    <td align="center"><strong>3. 분석 결과 확인</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-confirmation.png"><img src="../assets/naranhi/screenshots/gate-dorm-confirmation.png" alt="규칙 기반 상태 분석 결과를 사용자가 확인하고 수정하는 화면" width="160"></a><br>인식한 조건 확인·수정</td>
+  </tr>
+  <tr>
+    <td align="center"><strong>4. 경로 비교</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-results.png"><img src="../assets/naranhi/screenshots/gate-dorm-results.png" alt="API가 반환한 경로의 거리·계단과 데이터 확인 범위를 비교하는 화면" width="160"></a><br>경로별 지표와 미확인 정보 비교</td>
+    <td align="center"><strong>5. 상세 지도</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-map-route-2.png"><img src="../assets/naranhi/screenshots/gate-dorm-map-route-2.png" alt="OSM 지도 위 선택 경로와 휴식 공간 후보 마커를 보여주는 화면" width="160"></a><br>선택 경로와 휴식 후보 표시</td>
+    <td align="center"><strong>6. 경사 비교</strong><br><a href="../assets/naranhi/screenshots/gate-dorm-slope-comparison.png"><img src="../assets/naranhi/screenshots/gate-dorm-slope-comparison.png" alt="확인된 구간의 최대 경사 추정값 2%와 1.8%를 비교하는 그림" width="160"></a><br>확인된 구간의 최대 경사 추정값 비교</td>
+  </tr>
+</table>
+
+자연어 상태 입력은 선택 사항입니다. 입력했을 때 분석 결과를 확인·수정하는 **프론트엔드 흐름**으로 이어지며, 서버가 별도 승인 증명을 강제하지는 않습니다. 지도 화면은 현재 위치 추적을 시작하기 전의 예시이며, GPS 검증 완료를 뜻하지 않습니다.
+
+지도·경로·경사 데이터: **© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)**, OSM 기반 데이터베이스는 **[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**에 따라 제공됩니다. 경사 그림은 국토지리정보원 DEM의 파생 추정값이며, 정밀 실측이나 전체 경로의 종단면도가 아닙니다. 지도 이미지의 출처 표시는 원본 그대로 유지했습니다. [상세 출처·이용 조건](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/docs/DATA_SOURCES.md)과 [데이터 고지·전체 JSON 다운로드 안내](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/DATA_NOTICE.md)를 함께 참고하세요. 시설 관찰값의 명시적 재이용 허락이 미확인인 범위는 아래 데이터와 한계에 구분합니다.
 
 ## Technical Outcomes | 주요 기술적 성과
 
@@ -22,6 +43,7 @@
 
 ## Contents | 목차
 
+- [서비스 실행 화면](#service-screens--서비스-실행-화면)
 - [주요 기술적 성과](#technical-outcomes--주요-기술적-성과)
 - [문제와 서비스 설계](#problem--service-design--문제와-서비스-설계)
 - [공동 구현과 개인 담당 범위](#project--scope--공동-구현과-개인-담당-범위)
@@ -328,14 +350,14 @@ Git 작성자명 `Kang Minju`의 변경과 사용자 확인 내용을 함께 기
 
 | 구분 | 확인할 변경 | 대표 커밋 |
 |---|---|---|
-| 직접 개발 | FastAPI API 계층, Pydantic 검증·예외 처리, 규칙 기반 상태 분석, 백엔드 테스트 | `6a68633` |
-| 직접 개발 | API 응답 기반 경로 비교 설명과 UI 개선 | `996a29c` |
-| 직접 개발 | 휴식 공간 후보 API와 데이터 검증 | `d34b714` |
-| API·서비스 통합 | 프론트 API 호출, 동일 출처 웹 제공, 상태·결과 연결, 통합 테스트 | `a338762` |
-| 팀 코드 수정·통합 | 프론트 팀 지도 코드 선별·수정, Leaflet 좌표 연동, SVG 경로 미리보기 | `f167999` |
-| 기능 구현·연동 | 쉼터 마커·팝업 | `f9012c2` |
-| 기능 구현·연동 | GPS 현재 위치 표시 | `96987e9` |
-| 팀 코드 수정·통합 | 최종 단계(P11) 경사 시각화·UI 통합과 시연 장소 좌표 수정 | `3937bab` |
+| 직접 개발 | FastAPI API 계층, Pydantic 검증·예외 처리, 규칙 기반 상태 분석, 백엔드 테스트 | [`6a68633`](https://github.com/miinjudy/Hackathon-team8/commit/6a68633dc5038646144e2ca940a57cdaf690f6fb) |
+| 직접 개발 | API 응답 기반 경로 비교 설명과 UI 개선 | [`996a29c`](https://github.com/miinjudy/Hackathon-team8/commit/996a29ced73bcfbf5e0a44e95ef4d00794c36093) |
+| 직접 개발 | 휴식 공간 후보 API와 데이터 검증 | [`d34b714`](https://github.com/miinjudy/Hackathon-team8/commit/d34b714cf01f5806d7b9135b8da893971e526537) |
+| API·서비스 통합 | 프론트 API 호출, 동일 출처 웹 제공, 상태·결과 연결, 통합 테스트 | [`a338762`](https://github.com/miinjudy/Hackathon-team8/commit/a3387628154ede09bc82fb6bd13aa900c5b3cd20) |
+| 팀 코드 수정·통합 | 프론트 팀 지도 코드 선별·수정, Leaflet 좌표 연동, SVG 경로 미리보기 | [`f167999`](https://github.com/miinjudy/Hackathon-team8/commit/f1679995db4b082340b80e11f6d570c323fc7a13) |
+| 기능 구현·연동 | 쉼터 마커·팝업 | [`f9012c2`](https://github.com/miinjudy/Hackathon-team8/commit/f9012c2bcb6f8d57eba3e7cf6e0bc6b1d64cebc4) |
+| 기능 구현·연동 | GPS 현재 위치 표시 | [`96987e9`](https://github.com/miinjudy/Hackathon-team8/commit/96987e97b0118855323e52597b38835931f636af) |
+| 팀 코드 수정·통합 | 최종 단계(P11) 경사 시각화·UI 통합과 시연 장소 좌표 수정 | [`3937bab`](https://github.com/miinjudy/Hackathon-team8/commit/3937bab2ff91c4ad1fe05c0c18ea825cd2017a5f) |
 
 ## Testing & Validation | 자동화 및 현장 검증
 
@@ -399,9 +421,13 @@ Minju Kang이 확인한 경험으로, Render 배포를 담당하고 기술 발�
 
 원본 DEM 규격과 처리 방식은 기존 데이터 출처 문서에 정리된 별도 보존 자료 확인 기록입니다. 현재 공동 저장소에는 원본 DEM과 전체 재생성 스크립트가 없어 소스만으로 전처리 전체를 재현할 수는 없습니다. 원본·중간 데이터나 개인 자료를 이 개인 저장소로 복사하지 않았습니다.
 
+담당자는 [국토정보플랫폼](https://map.ngii.go.kr/ms/map/NlipMap.do)의 공개 DEM 중 **2025년 성동 37705** 항목에서 `37705.img`를 다운로드했다고 확인했습니다. 공동 출처 문서의 2026.12.01 확인에 따르면 공식 상품 [국토교통부 국토지리정보원_DEM](https://www.data.go.kr/data/15059920/fileData.do)은 IMG·무료·이용허락범위 제한 없음으로 안내합니다. 당시 선택 항목에 대한 담당자 확인과 공식 일반 이용 조건은 구분하며, 실제 취득일·당시 고지 기록은 보완 대상입니다.
+
 시연 지역과 장소가 제한되어 있으며 계단·경사·턱 등의 미확인 정보가 있습니다. 거친 DEM 추정값으로 무장애나 보행 안전을 보장할 수 없고, 휴식 공간은 이용 가능성·접근성이 미검증인 후보입니다. 모바일 마커 중첩과 모의 GPS 갱신 검증도 남아 있습니다.
 
-팀 코드 공개 동의와 팀 SVG·아이콘 자체 제작은 사용자 확인을 받았습니다. OSM 데이터는 ODbL 1.0, Leaflet 1.9.4는 BSD 2-Clause 조건을 따르며, 데이터베이스와 서비스 소스코드의 라이선스 적용 범위는 구분해야 합니다. DEM의 정확한 제품별 이용 조건, OSM·DEM 결합 데이터베이스의 재배포 조건, 거리뷰 기반 쉼터 정보 이용 조건은 추가 확인 대상입니다. 저장소 전체나 모든 외부 자료의 공개·재배포 권한이 확보되었다고 판단하지 않습니다.
+팀 코드 공개 동의와 팀 SVG·아이콘 자체 제작은 사용자 확인을 받았습니다. OSM 기반 보행 데이터베이스(`nodes.json`, `edges.json`)와 파생 경사 인덱스(`known-slope-segments.json`)는 **ODbL 1.0**에 따라 제공하며, 기준 버전의 기계 판독 가능한 전체 JSON 무료 다운로드는 [공동 데이터 고지](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/DATA_NOTICE.md)에 안내되어 있습니다. Leaflet 1.9.4는 BSD 2-Clause 조건을 따르며, 데이터베이스와 서비스 소스코드의 라이선스 적용 범위는 구분합니다.
+
+꽃동네어린이공원 대표 좌표는 담당자 확인에 따르면 OSM GeoJSON에서 Shapely `representative_point()`로 추출한 **놀이터 전체의 대표점**이며 개별 벤치 위치가 아닙니다. 벤치 2개·그네 2개는 **네이버지도 거리뷰를 육안 확인해 수동 기록한 시설물 정보**로, 거리뷰 원본 이미지의 서비스 삽입이나 자동·대량 수집과 구분합니다. 관찰값의 **명시적 재이용 허락은 확인하지 못했으며**, 별도 `streetview_lat/lng`의 취득 경위·실제 관찰일도 추가 기록 대상입니다. 대표 좌표의 출처와 시설 관찰 정보의 권리 범위를 구분하며, 모든 외부 자료의 공개·재배포 권한이 확보되었다고 판단하지 않습니다. 상세 확인 범위는 [공동 데이터 출처 문서](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/docs/DATA_SOURCES.md)에 정리되어 있습니다.
 
 개인 기여를 정리한 이 기술 설명과 팀 공동 코드·데이터·외부 리소스의 권리 범위를 구분합니다. 이 문서는 저장소 전체에 MIT 등 단일 라이선스를 부여하지 않습니다.
 
@@ -422,4 +448,10 @@ Minju Kang이 확인한 경험으로, Render 배포를 담당하고 기술 발�
 
 ## Shared Resources | 공동 프로젝트 자료
 
-공동 프로젝트 소스코드, 데모 및 실행 화면의 연결은 외부 데이터 이용 조건과 공동 저장소 반영 상태를 확인한 후 추가할 예정입니다. 위 커밋 식별자와 파일명은 개인 기여와 구현 근거를 확인하기 위해 보존했습니다.
+- [공동 프로젝트 소스코드](https://github.com/miinjudy/Hackathon-team8) · [공동 README·실행 화면](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/README.md) · [백엔드 실행·API 문서](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/README.md)
+- [데이터 출처·이용 조건](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/docs/DATA_SOURCES.md) · [데이터 고지·전체 JSON 다운로드](https://github.com/miinjudy/Hackathon-team8/blob/ea69c5fce48ed984969b0c1dd00ac7492928ccf3/backend/DATA_NOTICE.md)
+- [Live Demo · Render](https://naranhi.onrender.com/profile.html) · [이 문서의 서비스 실행 화면](#service-screens--서비스-실행-화면)
+
+공동 문서 링크는 README·이미지가 반영된 `ea69c5f` 버전입니다. 대표 커밋은 위 구현 근거 표에서 직접 확인할 수 있습니다.
+
+**데모 확인 범위 (2026.12.01):** 프로필 페이지의 HTTP 200·HTML 응답을 확인했습니다. 프로필 저장 → 상태 분석·확인 → 경로 비교 → 상세 지도의 브라우저 이용 흐름과 GPS는 이번 접속 확인에서 검증하지 못했습니다. 페이지 접속 성공과 전체 기능 검증 성공은 구분하며, 기존 자동화 검증 결과가 현재 배포 버전의 모든 기능을 보장하지는 않습니다.
